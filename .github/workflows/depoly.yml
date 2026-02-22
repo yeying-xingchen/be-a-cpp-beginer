@@ -9,17 +9,14 @@ jobs:
    steps:
      - name: Checkout code
        uses: actions/checkout@v2
-     - name: Setup Node.js and pnpm
-       uses: actions/setup-node@v3
+     - name: Enable Corepack
+       run: corepack enable
+     - name: Setup Node.js
+       uses: actions/setup-node@v4
        with:
          node-version: '22'
-     - name: Install yarn 4
-       run: |
-        corepack enable
-        npm install -g yarn
-        yarn set version berry
      - name: Install dependencies
-       run: yarn install
+       run: yarn install --immutable
      - name: Build VitePress
        run: yarn run docs:build
      - name: Deploy to GitHub Pages
