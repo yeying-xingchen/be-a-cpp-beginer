@@ -15,6 +15,7 @@ jobs:
          node-version: '22'
      - name: Install yarn 4
        run: |
+        corepack enable
         npm install -g yarn
         yarn set version berry
      - name: Install dependencies
